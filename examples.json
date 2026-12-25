@@ -1,0 +1,86 @@
+[
+  {
+    "id": "rest-api-dynamodb",
+    "title": {"en": "REST API with DynamoDB", "hi": "DynamoDB वाला REST API"},
+    "category": {"en": "API & Data", "hi": "API और डेटा"},
+    "definition": {"en": "API Gateway receives HTTP requests and invokes Lambda functions that read or write items in DynamoDB.", "hi": "API Gateway HTTP requests प्राप्त करता है और DynamoDB में items पढ़ने या लिखने वाले Lambda functions को invoke करता है।"},
+    "services": ["API Gateway", "AWS Lambda", "Amazon DynamoDB"],
+    "flow": [
+      {"en": "Client sends an HTTP request", "hi": "Client HTTP request भेजता है"},
+      {"en": "API Gateway routes the request", "hi": "API Gateway request को route करता है"},
+      {"en": "Lambda runs application logic", "hi": "Lambda application logic चलाता है"},
+      {"en": "DynamoDB stores or returns data", "hi": "DynamoDB data stores या return करता है"}
+    ],
+    "source": "https://github.com/serverless/examples/tree/v4/aws-node-rest-api-with-dynamodb"
+  },
+  {
+    "id": "s3-thumbnail",
+    "title": {"en": "S3 Image Processing", "hi": "S3 Image Processing"},
+    "category": {"en": "Storage & Processing", "hi": "Storage और Processing"},
+    "definition": {"en": "An S3 object event triggers Lambda to process an uploaded image and store the output.", "hi": "S3 object event uploaded image process करने और output store करने के लिए Lambda को trigger करता है।"},
+    "services": ["Amazon S3", "AWS Lambda", "Amazon S3"],
+    "flow": [
+      {"en": "Image is uploaded to S3", "hi": "Image S3 में upload होती है"},
+      {"en": "S3 emits an object event", "hi": "S3 object event emit करता है"},
+      {"en": "Lambda transforms the image", "hi": "Lambda image को transform करता है"},
+      {"en": "Processed image is saved", "hi": "Processed image save होती है"}
+    ],
+    "source": "https://github.com/serverless/examples/tree/v4/aws-node-s3-file-replicator"
+  },
+  {
+    "id": "scheduled-task",
+    "title": {"en": "Scheduled Serverless Task", "hi": "Scheduled Serverless Task"},
+    "category": {"en": "Automation", "hi": "ऑटोमेशन"},
+    "definition": {"en": "An EventBridge schedule invokes a Lambda function at a defined interval to run an automated task.", "hi": "EventBridge schedule किसी निर्धारित interval पर Lambda function invoke करके automated task चलाता है।"},
+    "services": ["Amazon EventBridge", "AWS Lambda", "CloudWatch Logs"],
+    "flow": [
+      {"en": "EventBridge schedule fires", "hi": "EventBridge schedule fire होता है"},
+      {"en": "Lambda is invoked", "hi": "Lambda invoke होता है"},
+      {"en": "Task processes data", "hi": "Task data process करता है"},
+      {"en": "Logs are stored in CloudWatch", "hi": "Logs CloudWatch में stored होते हैं"}
+    ],
+    "source": "https://github.com/serverless/examples/tree/v4/aws-node-scheduled-cron"
+  },
+  {
+    "id": "queue-worker",
+    "title": {"en": "Queue Based Worker", "hi": "Queue आधारित Worker"},
+    "category": {"en": "Asynchronous Processing", "hi": "Asynchronous Processing"},
+    "definition": {"en": "An API or application sends messages to SQS; Lambda processes each message without requiring a continuously running server.", "hi": "API या application messages को SQS में भेजती है; Lambda continuously running server के बिना हर message process करता है।"},
+    "services": ["Amazon SQS", "AWS Lambda", "Amazon DynamoDB"],
+    "flow": [
+      {"en": "Producer sends a message", "hi": "Producer message भेजता है"},
+      {"en": "SQS holds the work", "hi": "SQS work hold करता है"},
+      {"en": "Lambda receives the event", "hi": "Lambda event receive करता है"},
+      {"en": "Worker stores or publishes output", "hi": "Worker output store या publish करता है"}
+    ],
+    "source": "https://github.com/serverless/examples/tree/v4/aws-node-sqs-worker"
+  },
+  {
+    "id": "websocket-chat",
+    "title": {"en": "WebSocket API", "hi": "WebSocket API"},
+    "category": {"en": "Real-time", "hi": "Real-time"},
+    "definition": {"en": "API Gateway WebSocket routes maintain two-way connections and invoke Lambda for connect, message, and disconnect actions.", "hi": "API Gateway WebSocket routes connect, message और disconnect actions के लिए two-way connections और Lambda invoke करते हैं।"},
+    "services": ["API Gateway", "AWS Lambda", "Amazon DynamoDB"],
+    "flow": [
+      {"en": "Client opens a WebSocket", "hi": "Client WebSocket खोलता है"},
+      {"en": "API Gateway routes the event", "hi": "API Gateway event route करता है"},
+      {"en": "Lambda processes the message", "hi": "Lambda message process करता है"},
+      {"en": "Connection state is stored", "hi": "Connection state store होती है"}
+    ],
+    "source": "https://github.com/serverless/examples/tree/v4/aws-node-websockets-api"
+  },
+  {
+    "id": "appsync-dynamodb",
+    "title": {"en": "GraphQL API with AppSync", "hi": "AppSync वाला GraphQL API"},
+    "category": {"en": "GraphQL & Data", "hi": "GraphQL और डेटा"},
+    "definition": {"en": "AWS AppSync receives GraphQL operations and resolves them through a DynamoDB data source.", "hi": "AWS AppSync GraphQL operations receive करता है और DynamoDB data source से resolve करता है।"},
+    "services": ["AWS AppSync", "AWS Lambda", "Amazon DynamoDB"],
+    "flow": [
+      {"en": "Client sends a GraphQL query", "hi": "Client GraphQL query भेजता है"},
+      {"en": "AppSync validates the operation", "hi": "AppSync operation validate करता है"},
+      {"en": "Resolver calls the data source", "hi": "Resolver data source call करता है"},
+      {"en": "DynamoDB returns records", "hi": "DynamoDB records return करता है"}
+    ],
+    "source": "https://github.com/serverless/examples/tree/v4/aws-node-appsync-dynamodb"
+  }
+]
