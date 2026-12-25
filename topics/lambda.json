@@ -1,0 +1,45 @@
+{
+  "id": "lambda",
+  "title": {"en": "AWS Lambda", "hi": "AWS Lambda"},
+  "category": {"en": "Compute", "hi": "कंप्यूट"},
+  "level": {"en": "Intermediate", "hi": "मध्यवर्ती"},
+  "definition": {"en": "AWS Lambda runs code in response to events while AWS manages the underlying compute infrastructure.", "hi": "AWS Lambda events के जवाब में code चलाता है और underlying compute infrastructure AWS प्रबंधित करता है।"},
+  "why": [
+    {"en": "No server provisioning or patching is required for the function runtime.", "hi": "Function runtime के लिए server provisioning या patching आवश्यक नहीं है।"},
+    {"en": "Pay-for-use pricing can reduce cost for intermittent workloads.", "hi": "Pay-for-use pricing intermittent workloads का cost कम कर सकती है।"},
+    {"en": "Native event sources integrate Lambda with AWS services.", "hi": "Native event sources Lambda को AWS services से जोड़ते हैं।"}
+  ],
+  "howToUse": [
+    {"en": "Write a handler that accepts the event and runtime context.", "hi": "एक handler लिखें जो event और runtime context स्वीकार करे।"},
+    {"en": "Attach an IAM role with only required permissions.", "hi": "केवल आवश्यक permissions वाला IAM role जोड़ें।"},
+    {"en": "Configure timeout, memory, concurrency, and observability for production.", "hi": "Production के लिए timeout, memory, concurrency और observability configure करें।"}
+  ],
+  "example": {"en": "Create an S3-triggered function that generates thumbnails for uploaded images.", "hi": "Uploaded images के thumbnails बनाने वाला S3-triggered function बनाएं।"},
+  "mistakes": [
+    {"en": "Using a broad IAM role because permissions are not clearly understood.", "hi": "Permissions स्पष्ट न होने के कारण broad IAM role उपयोग करना।"},
+    {"en": "Ignoring timeouts, retries, and duplicate event delivery.", "hi": "Timeouts, retries और duplicate event delivery को नजरअंदाज करना।"},
+    {"en": "Embedding secrets or credentials in function source code.", "hi": "Function source code में secrets या credentials embed करना।"}
+  ],
+  "interview": [
+    {"q": {"en": "What is a Lambda cold start?", "hi": "Lambda cold start क्या है?"}, "a": {"en": "It is extra startup time needed when AWS initializes a new execution environment for an invocation.", "hi": "जब AWS invocation के लिए नया execution environment initialize करता है, तो वह extra startup time cold start है।"}},
+    {"q": {"en": "How is Lambda concurrency limited?", "hi": "Lambda concurrency कैसे सीमित होती है?"}, "a": {"en": "Use account and function concurrency settings to control concurrent execution.", "hi": "Concurrent execution नियंत्रित करने के लिए account और function concurrency settings का उपयोग करें।"}},
+    {"q": {"en": "What should a Lambda function do with event retries?", "hi": "Lambda function को event retries के साथ क्या करना चाहिए?"}, "a": {"en": "Make processing idempotent and configure retry and error destinations based on the event source.", "hi": "Processing को idempotent बनाएं और event source के अनुसार retry और error destinations configure करें।"}}
+  ],
+  "quiz": [
+    {"question": {"en": "What is Lambda most suited for?", "hi": "Lambda किसके लिए सबसे उपयुक्त है?"}, "options": [{"en": "Event-driven short operations", "hi": "Event-driven short operations"}, {"en": "Long-lived desktop apps", "hi": "Long-lived desktop apps"}, {"en": "Physical servers", "hi": "Physical servers"}], "answerIndex": 0, "explanation": {"en": "Lambda runs event-driven code with managed infrastructure and configurable execution limits.", "hi": "Lambda managed infrastructure और execution limits के साथ event-driven code चलाता है।"}},
+    {"question": {"en": "What helps make repeated events safe?", "hi": "Repeated events को safe क्या बनाता है?"}, "options": [{"en": "Idempotent processing", "hi": "Idempotent processing"}, {"en": "More public access", "hi": "अधिक public access"}, {"en": "Hardcoded credentials", "hi": "Hardcoded credentials"}], "answerIndex": 0, "explanation": {"en": "Idempotency prevents repeated delivery from applying the same change more than once.", "hi": "Idempotency repeated delivery से same change को एक से अधिक बार लागू होने से रोकती है।"}}
+  ],
+  "lab": {
+    "goal": {"en": "Create an event-driven Lambda that writes a CloudWatch log.", "hi": "CloudWatch log लिखने वाला event-driven Lambda बनाएं।"},
+    "steps": [
+      {"en": "Open the Lambda console and select a supported runtime. Invocations and CloudWatch Logs may incur AWS charges beyond free-tier allowances.", "hi": "Lambda console खोलें और supported runtime चुनें। Free-tier allowances से अधिक invocations और CloudWatch Logs से AWS charges लग सकते हैं।"},
+      {"en": "Create a function with a basic execution role.", "hi": "Basic execution role वाला function बनाएं।"},
+      {"en": "Invoke the function with a test event and review its response.", "hi": "Test event से function invoke करें और response देखें।"},
+      {"en": "Review the execution logs in CloudWatch Logs.", "hi": "CloudWatch Logs में execution logs देखें।"}
+    ],
+    "cleanup": [
+      {"en": "Delete the Lambda function.", "hi": "Lambda function हटाएं।"},
+      {"en": "Delete the test log group and execution role if they are no longer needed.", "hi": "यदि test log group और execution role अब आवश्यक नहीं हैं तो उन्हें हटाएं।"}
+    ]
+  }
+}

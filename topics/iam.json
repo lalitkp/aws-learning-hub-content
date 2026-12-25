@@ -1,0 +1,45 @@
+{
+  "id": "iam",
+  "title": {"en": "AWS Identity and Access Management (IAM)", "hi": "AWS Identity and Access Management (IAM)"},
+  "category": {"en": "Security", "hi": "सुरक्षा"},
+  "level": {"en": "Beginner", "hi": "शुरुआती"},
+  "definition": {"en": "IAM controls authentication and authorization for AWS. It manages users, groups, roles, and policies that specify allowed AWS actions and resources.", "hi": "IAM AWS के लिए authentication और authorization नियंत्रित करता है। यह users, groups, roles और policies को प्रबंधित करता है जो अनुमत AWS actions और resources बताते हैं।"},
+  "why": [
+    {"en": "It applies least privilege instead of sharing broad credentials.", "hi": "यह credentials साझा करने के बजाय least privilege लागू करता है।"},
+    {"en": "IAM policies provide fine-grained control over AWS API actions.", "hi": "IAM policies AWS API actions पर fine-grained नियंत्रण देती हैं।"},
+    {"en": "Temporary role credentials avoid long-lived keys in applications.", "hi": "Temporary role credentials applications में long-lived keys की आवश्यकता कम करते हैं।"}
+  ],
+  "howToUse": [
+    {"en": "Create identities and attach managed or customer-managed policies.", "hi": "Identities बनाएं और managed या customer-managed policies जोड़ें।"},
+    {"en": "Use an IAM role for AWS workloads such as EC2, Lambda, and ECS.", "hi": "EC2, Lambda और ECS जैसे AWS workloads के लिए IAM role का उपयोग करें।"},
+    {"en": "Enable MFA for interactive users and review access regularly.", "hi": "Interactive users के लिए MFA सक्षम करें और access की नियमित समीक्षा करें।"}
+  ],
+  "example": {"en": "Attach a role to an EC2 instance that grants GetObject access only to one S3 bucket.", "hi": "EC2 instance से एक role जोड़ें जो केवल एक S3 bucket पर GetObject access देता है।"},
+  "mistakes": [
+    {"en": "Using the root account for daily administration.", "hi": "Daily administration के लिए root account का उपयोग करना।"},
+    {"en": "Using AdministratorAccess or wildcard permissions without need.", "hi": "बिना आवश्यकता AdministratorAccess या wildcard permissions देना।"},
+    {"en": "Storing access keys directly in source code or environment files.", "hi": "Source code या environment files में access keys संग्रहीत करना।"}
+  ],
+  "interview": [
+    {"q": {"en": "What is the difference between IAM authentication and authorization?", "hi": "IAM authentication और authorization में क्या अंतर है?"}, "a": {"en": "Authentication establishes identity; authorization decides what that identity is allowed to do.", "hi": "Authentication identity स्थापित करता है; authorization तय करता है कि वह identity क्या कर सकती है।"}},
+    {"q": {"en": "Why should applications use IAM roles instead of access keys?", "hi": "Applications को access keys के बजाय IAM roles क्यों उपयोग करने चाहिए?"}, "a": {"en": "Roles provide temporary credentials that AWS rotates automatically.", "hi": "Roles temporary credentials देते हैं जिन्हें AWS अपने आप rotate करता है।"}},
+    {"q": {"en": "What should be used for programmatic AWS access?", "hi": "Programmatic AWS access के लिए क्या उपयोग करना चाहिए?"}, "a": {"en": "Use an IAM role for AWS workloads or a well-managed credential mechanism for approved local development.", "hi": "AWS workloads के लिए IAM role या approved local development के लिए सुरक्षित credential mechanism उपयोग करें।"}}
+  ],
+  "quiz": [
+    {"question": {"en": "Which identity is best for an EC2 application?", "hi": "EC2 application के लिए कौन-सी identity सबसे अच्छी है?"}, "options": [{"en": "Root credentials", "hi": "Root credentials"}, {"en": "An IAM role", "hi": "एक IAM role"}, {"en": "A shared password", "hi": "एक shared password"}], "answerIndex": 1, "explanation": {"en": "An IAM role supplies temporary credentials to the instance without embedded keys.", "hi": "IAM role instance को embedded keys के बिना temporary credentials देता है।"}},
+    {"question": {"en": "What principle limits permissions to required actions?", "hi": "कौन-सा सिद्धांत permissions को आवश्यक actions तक सीमित करता है?"}, "options": [{"en": "Least privilege", "hi": "Least privilege"}, {"en": "High availability", "hi": "High availability"}, {"en": "Multi-AZ", "hi": "Multi-AZ"}], "answerIndex": 0, "explanation": {"en": "Least privilege grants only the permissions needed for a task.", "hi": "Least privilege किसी कार्य के लिए केवल आवश्यक permissions देता है।"}}
+  ],
+  "lab": {
+    "goal": {"en": "Create a read-only S3 role and apply least privilege.", "hi": "एक read-only S3 role बनाएं और least privilege लागू करें।"},
+    "steps": [
+      {"en": "Create or select a small S3 bucket for testing. This lab may incur AWS charges; use free-tier eligibility and AWS Free Tier guidance where applicable.", "hi": "Testing के लिए एक छोटा S3 bucket चुनें या बनाएं। इस lab से AWS charges लग सकते हैं; जहां लागू हो, free-tier eligibility और AWS Free Tier guidance देखें।"},
+      {"en": "Open the IAM console and create a role for EC2.", "hi": "IAM console खोलें और EC2 के लिए एक role बनाएं।"},
+      {"en": "Create a policy allowing s3:ListBucket and s3:GetObject only for the test bucket.", "hi": "केवल test bucket के लिए s3:ListBucket और s3:GetObject देने वाली policy बनाएं।"},
+      {"en": "Attach the role to an EC2 test instance and verify denied write actions.", "hi": "Role को EC2 test instance से जोड़ें और denied write actions सत्यापित करें।"}
+    ],
+    "cleanup": [
+      {"en": "Detach the role from the EC2 instance.", "hi": "EC2 instance से role हटाएं।"},
+      {"en": "Delete the test policy, role, and test bucket after checking that no resources depend on them.", "hi": "निर्भर resources जांचने के बाद test policy, role और test bucket हटाएं।"}
+    ]
+  }
+}

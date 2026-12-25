@@ -1,0 +1,45 @@
+{
+  "id": "vpc",
+  "title": {"en": "Amazon Virtual Private Cloud (VPC)", "hi": "Amazon Virtual Private Cloud (VPC)"},
+  "category": {"en": "Networking", "hi": "नेटवर्किंग"},
+  "level": {"en": "Intermediate", "hi": "मध्यवर्ती"},
+  "definition": {"en": "Amazon VPC provides a logically isolated virtual network in an AWS Region with configurable subnets, routes, gateways, and network security.", "hi": "Amazon VPC एक AWS Region में logically isolated virtual network देता है जिसमें configurable subnets, routes, gateways और network security होते हैं।"},
+  "why": [
+    {"en": "VPC isolates workloads and defines network paths explicitly.", "hi": "VPC workloads को isolate करता है और network paths को स्पष्ट रूप से परिभाषित करता है।"},
+    {"en": "Public, private, and isolated subnets support security tiers.", "hi": "Public, private और isolated subnets security tiers का समर्थन करते हैं।"},
+    {"en": "Network ACLs and security groups provide layered traffic controls.", "hi": "Network ACLs और security groups layered traffic controls देते हैं।"}
+  ],
+  "howToUse": [
+    {"en": "Plan a non-overlapping CIDR block and divide it into subnets.", "hi": "Non-overlapping CIDR block की योजना बनाएं और उसे subnets में बाँटें।"},
+    {"en": "Place internet-facing resources in public subnets and sensitive resources in private subnets.", "hi": "Internet-facing resources को public subnets में और sensitive resources को private subnets में रखें।"},
+    {"en": "Use route tables and gateways to control paths between networks.", "hi": "Networks के बीच paths नियंत्रित करने के लिए route tables और gateways उपयोग करें।"}
+  ],
+  "example": {"en": "Route public subnet traffic through an Internet Gateway and use NAT for private subnet internet access.", "hi": "Public subnet traffic को Internet Gateway से और private subnet internet access को NAT से route करें।"},
+  "mistakes": [
+    {"en": "Assigning overlapping CIDRs when connecting multiple networks.", "hi": "Multiple networks जोड़ते समय overlapping CIDRs देना।"},
+    {"en": "Calling a subnet public without an Internet Gateway route.", "hi": "Internet Gateway route के बिना subnet को public कहना।"},
+    {"en": "Opening security groups to 0.0.0.0/0 when access should be narrow.", "hi": "जब access narrow होना चाहिए, security groups को 0.0.0.0/0 से खोलना।"}
+  ],
+  "interview": [
+    {"q": {"en": "What makes a subnet public?", "hi": "Subnet को public क्या बनाता है?"}, "a": {"en": "Its route table sends relevant traffic to an Internet Gateway, and resources have usable public addressing if inbound access is intended.", "hi": "उसकी route table प्रासंगिक traffic को Internet Gateway तक भेजती है, और inbound access के लिए resources में usable public addressing होती है।"}},
+    {"q": {"en": "How is a security group different from a network ACL?", "hi": "Security group और network ACL में क्या अंतर है?"}, "a": {"en": "Security groups are stateful and resource-associated; network ACLs are stateless and subnet-associated.", "hi": "Security groups stateful और resource-associated होते हैं; network ACLs stateless और subnet-associated होते हैं।"}},
+    {"q": {"en": "Why might private subnets use NAT?", "hi": "Private subnets NAT क्यों उपयोग कर सकती हैं?"}, "a": {"en": "NAT allows outbound IPv4 internet connections while not permitting unsolicited inbound connections.", "hi": "NAT outbound IPv4 internet connections देता है, जबकि unsolicited inbound connections को अनुमति नहीं देता।"}}
+  ],
+  "quiz": [
+    {"question": {"en": "What route makes a subnet's internet traffic public?", "hi": "कौन-सा route subnet के internet traffic को public बनाता है?"}, "options": [{"en": "A route to an Internet Gateway", "hi": "Internet Gateway का route"}, {"en": "A route to a NAT Gateway", "hi": "NAT Gateway का route"}, {"en": "A larger CIDR", "hi": "बड़ा CIDR"}], "answerIndex": 0, "explanation": {"en": "Internet traffic for public subnets is routed through an Internet Gateway.", "hi": "Public subnets का internet traffic Internet Gateway से route होता है।"}},
+    {"question": {"en": "Which control is stateful?", "hi": "कौन-सा control stateful है?"}, "options": [{"en": "Security group", "hi": "Security group"}, {"en": "Network ACL", "hi": "Network ACL"}, {"en": "Route table", "hi": "Route table"}], "answerIndex": 0, "explanation": {"en": "Security groups track connection state; return traffic is automatically allowed by the security group rule flow.", "hi": "Security groups connection state ट्रैक करते हैं; return traffic security group flow से अपने आप allowed होता है।"}}
+  ],
+  "lab": {
+    "goal": {"en": "Build a basic VPC with public and private subnets.", "hi": "Public और private subnets वाला basic VPC बनाएं।"},
+    "steps": [
+      {"en": "Create a VPC using a non-overlapping CIDR. NAT Gateways and public IPv4 resources may incur AWS charges.", "hi": "Non-overlapping CIDR वाला VPC बनाएं। NAT Gateways और public IPv4 resources से AWS charges लग सकते हैं।"},
+      {"en": "Create one public and one private subnet in different Availability Zones.", "hi": "Different Availability Zones में एक public और एक private subnet बनाएं।"},
+      {"en": "Attach an Internet Gateway and update the public route table.", "hi": "Internet Gateway जोड़ें और public route table अपडेट करें।"},
+      {"en": "Optionally create a NAT Gateway for private subnet outbound access; delete it promptly after testing.", "hi": "Private subnet outbound access के लिए वैकल्पिक NAT Gateway बनाएं और testing के बाद तुरंत हटाएं।"}
+    ],
+    "cleanup": [
+      {"en": "Delete NAT and Internet Gateways, route table associations, subnets, and finally the VPC.", "hi": "NAT और Internet Gateways, route table associations, subnets और अंत में VPC हटाएं।"},
+      {"en": "Delete Elastic IP addresses allocated for the lab.", "hi": "Lab के लिए allocated Elastic IP addresses हटाएं।"}
+    ]
+  }
+}

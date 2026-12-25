@@ -1,0 +1,45 @@
+{
+  "id": "s3",
+  "title": {"en": "Amazon Simple Storage Service (S3)", "hi": "Amazon Simple Storage Service (S3)"},
+  "category": {"en": "Storage", "hi": "स्टोरेज"},
+  "level": {"en": "Beginner", "hi": "शुरुआती"},
+  "definition": {"en": "Amazon S3 is object storage for files and data, organized into buckets with object keys.", "hi": "Amazon S3 files और data के लिए object storage है जिसे buckets और object keys में व्यवस्थित किया जाता है।"},
+  "why": [
+    {"en": "S3 is durable, scalable, and designed for internet-accessible object storage.", "hi": "S3 durable, scalable है और internet-accessible object storage के लिए बनाया गया है।"},
+    {"en": "Storage classes help balance cost and access patterns.", "hi": "Storage classes cost और access patterns के बीच संतुलन में मदद करती हैं।"},
+    {"en": "Versioning and lifecycle rules support recovery and retention.", "hi": "Versioning और lifecycle rules recovery और retention में मदद करते हैं।"}
+  ],
+  "howToUse": [
+    {"en": "Create a globally unique bucket name and choose the appropriate Region.", "hi": "Globally unique bucket name चुनें और उपयुक्त Region चुनें।"},
+    {"en": "Keep public access blocked unless a public access use case is clearly required.", "hi": "जब तक स्पष्ट public access आवश्यकता न हो, public access blocked रखें।"},
+    {"en": "Use IAM policies, bucket policies, and access points with least privilege.", "hi": "Least privilege के साथ IAM policies, bucket policies और access points का उपयोग करें।"}
+  ],
+  "example": {"en": "Store application uploads in a private bucket and deliver public assets through CloudFront.", "hi": "Application uploads को private bucket में रखें और public assets को CloudFront से deliver करें।"},
+  "mistakes": [
+    {"en": "Enabling public access for every bucket.", "hi": "हर bucket के लिए public access सक्षम करना।"},
+    {"en": "Using object keys that expose sensitive information.", "hi": "Sensitive information expose करने वाले object keys उपयोग करना।"},
+    {"en": "Leaving large or old objects in an expensive storage tier.", "hi": "Large या पुराने objects को महंगे storage tier में छोड़ना।"}
+  ],
+  "interview": [
+    {"q": {"en": "What is the difference between a bucket and an object?", "hi": "Bucket और object में क्या अंतर है?"}, "a": {"en": "A bucket is a container; an object is stored data with a key and metadata.", "hi": "Bucket एक container है; object stored data है जिसमें key और metadata होते हैं।"}},
+    {"q": {"en": "Does S3 provide high availability inside one Region?", "hi": "क्या S3 एक Region के भीतर high availability देता है?"}, "a": {"en": "S3 is regionally resilient and stores data redundantly across multiple facilities in an AWS Region.", "hi": "S3 regionally resilient है और AWS Region की कई facilities में redundantly data रखता है।"}},
+    {"q": {"en": "What does S3 Versioning do?", "hi": "S3 Versioning क्या करता है?"}, "a": {"en": "It retains multiple variants of an object and allows recovery of previous versions.", "hi": "यह object के multiple variants रखता है और previous versions को recovery करने देता है।"}}
+  ],
+  "quiz": [
+    {"question": {"en": "Where is an S3 object stored?", "hi": "S3 object कहाँ stored होता है?"}, "options": [{"en": "A bucket", "hi": "एक bucket में"}, {"en": "A subnet", "hi": "एक subnet में"}, {"en": "An AMI", "hi": "एक AMI में"}], "answerIndex": 0, "explanation": {"en": "Every S3 object is stored in a bucket and identified by a key.", "hi": "हर S3 object bucket में stored होता है और key से पहचाना जाता है।"}},
+    {"question": {"en": "What should be blocked unless explicitly needed?", "hi": "साफ आवश्यकता न हो तो किसे block रखना चाहिए?"}, "options": [{"en": "Public bucket access", "hi": "Public bucket access"}, {"en": "Encryption", "hi": "Encryption"}, {"en": "Object keys", "hi": "Object keys"}], "answerIndex": 0, "explanation": {"en": "Public access should remain blocked unless a valid public use case requires controlled access.", "hi": "जब तक valid public use case controlled access न मांगे, public access blocked रखें।"}}
+  ],
+  "lab": {
+    "goal": {"en": "Create a private versioned bucket and upload a test object.", "hi": "एक private, versioned bucket बनाएं और test object upload करें।"},
+    "steps": [
+      {"en": "Create a bucket with a globally unique name. S3 storage and requests may incur AWS charges; delete test data promptly.", "hi": "Globally unique नाम वाला bucket बनाएं। S3 storage और requests से AWS charges लग सकते हैं; test data तुरंत हटाएं।"},
+      {"en": "Keep Block Public Access enabled.", "hi": "Block Public Access सक्षम रखें।"},
+      {"en": "Enable bucket versioning and upload a small text file.", "hi": "Bucket versioning सक्षम करें और एक छोटी text file upload करें।"},
+      {"en": "Upload a changed version and inspect both object versions.", "hi": "बदला हुआ version upload करें और दोनों object versions देखें।"}
+    ],
+    "cleanup": [
+      {"en": "Delete all object versions and delete markers.", "hi": "सभी object versions और delete markers हटाएं।"},
+      {"en": "Delete the test bucket.", "hi": "Test bucket हटाएं।"}
+    ]
+  }
+}

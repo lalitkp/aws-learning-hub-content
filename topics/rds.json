@@ -1,0 +1,45 @@
+{
+  "id": "rds",
+  "title": {"en": "Amazon Relational Database Service (RDS)", "hi": "Amazon Relational Database Service (RDS)"},
+  "category": {"en": "Database", "hi": "डेटाबेस"},
+  "level": {"en": "Intermediate", "hi": "मध्यवर्ती"},
+  "definition": {"en": "Amazon RDS is a managed relational database service for engines such as MySQL, PostgreSQL, MariaDB, Oracle, and SQL Server.", "hi": "Amazon RDS MySQL, PostgreSQL, MariaDB, Oracle और SQL Server जैसे engines के लिए managed relational database service है।"},
+  "why": [
+    {"en": "AWS manages infrastructure, engine patches, backups, and failover features where configured.", "hi": "Configured होने पर AWS infrastructure, engine patches, backups और failover features प्रबंधित करता है।"},
+    {"en": "Automated backups and snapshots support recovery.", "hi": "Automated backups और snapshots recovery में मदद करते हैं।"},
+    {"en": "Multi-AZ deployments improve availability for supported configurations.", "hi": "Supported configurations में Multi-AZ deployments availability सुधारते हैं।"}
+  ],
+  "howToUse": [
+    {"en": "Choose a database engine and instance class based on workload and compatibility.", "hi": "Workload और compatibility के अनुसार database engine और instance class चुनें।"},
+    {"en": "Place the database in private subnets and restrict database ports by security group.", "hi": "Database को private subnets में रखें और security group से database ports सीमित करें।"},
+    {"en": "Configure storage, backups, maintenance, monitoring, and encryption.", "hi": "Storage, backups, maintenance, monitoring और encryption configure करें।"}
+  ],
+  "example": {"en": "Deploy a PostgreSQL RDS instance in private subnets with backups and a Multi-AZ standby.", "hi": "Backups और Multi-AZ standby वाला PostgreSQL RDS instance private subnets में deploy करें।"},
+  "mistakes": [
+    {"en": "Making a database publicly accessible without a strong security requirement.", "hi": "मजबूत security requirement के बिना database को publicly accessible बनाना।"},
+    {"en": "Ignoring backup retention and restore testing.", "hi": "Backup retention और restore testing को नजरअंदाज करना।"},
+    {"en": "Treating Multi-AZ as a replacement for backups or read scaling.", "hi": "Multi-AZ को backups या read scaling का विकल्प मानना।"}
+  ],
+  "interview": [
+    {"q": {"en": "What is the main purpose of RDS Multi-AZ?", "hi": "RDS Multi-AZ का मुख्य उद्देश्य क्या है?"}, "a": {"en": "It provides a standby in a separate Availability Zone for automatic failover and improved availability.", "hi": "यह अलग Availability Zone में standby देता है जिससे automatic failover और better availability मिलती है।"}},
+    {"q": {"en": "What is the difference between a snapshot and a backup?", "hi": "Snapshot और backup में क्या अंतर है?"}, "a": {"en": "An automated backup is a managed recovery point; a snapshot is a user-initiated or retained point-in-time copy, depending on the engine.", "hi": "Automated backup managed recovery point है; engine के अनुसार snapshot user-initiated या retained point-in-time copy है।"}},
+    {"q": {"en": "What is a read replica used for?", "hi": "Read replica किसलिए उपयोग होता है?"}, "a": {"en": "It can distribute read traffic and support read-scaling or cross-Region migration patterns.", "hi": "यह read traffic वितरित कर सकता है और read-scaling या cross-Region migration patterns में उपयोग होता है।"}}
+  ],
+  "quiz": [
+    {"question": {"en": "What is RDS Multi-AZ mainly for?", "hi": "RDS Multi-AZ मुख्य रूप से किसलिए है?"}, "options": [{"en": "High availability", "hi": "High availability"}, {"en": "Static website hosting", "hi": "Static website hosting"}, {"en": "DNS routing", "hi": "DNS routing"}], "answerIndex": 0, "explanation": {"en": "Multi-AZ maintains a standby for failover in supported RDS deployments.", "hi": "Multi-AZ supported RDS deployments में failover के लिए standby रखता है।"}},
+    {"question": {"en": "Where should an application database usually be placed?", "hi": "Application database आमतौर पर कहाँ रखा जाना चाहिए?"}, "options": [{"en": "In private subnets", "hi": "Private subnets में"}, {"en": "On a public IP only", "hi": "केवल public IP पर"}, {"en": "In an S3 bucket", "hi": "S3 bucket में"}], "answerIndex": 0, "explanation": {"en": "Private subnets limit direct internet access; applications connect through controlled network paths.", "hi": "Private subnets direct internet access सीमित करते हैं; applications controlled network paths से connect करते हैं।"}}
+  ],
+  "lab": {
+    "goal": {"en": "Create a small private RDS database and verify that public access is disabled.", "hi": "एक छोटा private RDS database बनाएं और verify करें कि public access disabled है।"},
+    "steps": [
+      {"en": "Check RDS pricing and free-tier eligibility before creation. This lab may incur significant AWS charges, especially for Multi-AZ and backups.", "hi": "Creation से पहले RDS pricing और free-tier eligibility जांचें। इस lab से, खासकर Multi-AZ और backups से, significant AWS charges लग सकते हैं।"},
+      {"en": "Choose a supported engine and the smallest development instance class available.", "hi": "Supported engine और उपलब्ध smallest development instance class चुनें।"},
+      {"en": "Disable public accessibility and place the DB in private subnets.", "hi": "Public accessibility disable करें और DB को private subnets में रखें।"},
+      {"en": "Create a security group that allows the database port only from your application security group.", "hi": "एक security group बनाएं जो database port को केवल application security group से अनुमति दे।"}
+    ],
+    "cleanup": [
+      {"en": "Create a final snapshot only if retention is required, then delete the RDS instance.", "hi": "यदि retention आवश्यक हो तो final snapshot बनाएं, फिर RDS instance हटाएं।"},
+      {"en": "Delete unneeded automated or manual snapshots and the lab DB subnet group.", "hi": "अनावश्यक automated या manual snapshots और lab DB subnet group हटाएं।"}
+    ]
+  }
+}

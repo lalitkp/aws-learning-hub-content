@@ -1,0 +1,45 @@
+{
+  "id": "ec2",
+  "title": {"en": "Amazon Elastic Compute Cloud (EC2)", "hi": "Amazon Elastic Compute Cloud (EC2)"},
+  "category": {"en": "Compute", "hi": "कंप्यूट"},
+  "level": {"en": "Beginner", "hi": "शुरुआती"},
+  "definition": {"en": "Amazon EC2 provides resizable virtual servers called instances in AWS Availability Zones.", "hi": "Amazon EC2 AWS Availability Zones में instances नाम के resizable virtual servers प्रदान करता है।"},
+  "why": [
+    {"en": "EC2 gives control over operating systems, networking, and instance configuration.", "hi": "EC2 operating systems, networking और instance configuration पर नियंत्रण देता है।"},
+    {"en": "Multiple instance types support different CPU, memory, storage, and network needs.", "hi": "कई instance types अलग CPU, memory, storage और network आवश्यकताओं को पूरा करते हैं।"},
+    {"en": "Auto Scaling and Elastic Load Balancing support scalable applications.", "hi": "Auto Scaling और Elastic Load Balancing scalable applications का समर्थन करते हैं।"}
+  ],
+  "howToUse": [
+    {"en": "Choose an Amazon Machine Image and an instance type.", "hi": "Amazon Machine Image और instance type चुनें।"},
+    {"en": "Place instances in a VPC and restrict traffic with security groups.", "hi": "Instances को VPC में रखें और security groups से traffic सीमित करें।"},
+    {"en": "Use key pairs for SSH or a supported secure management method for Windows.", "hi": "SSH के लिए key pairs या Windows के लिए समर्थित secure management method उपयोग करें।"}
+  ],
+  "example": {"en": "Run a stateless web API on EC2 behind an Application Load Balancer with instances in multiple Availability Zones.", "hi": "Multiple Availability Zones में instances वाले Application Load Balancer के पीछे EC2 पर stateless web API चलाएं।"},
+  "mistakes": [
+    {"en": "Opening SSH or RDP to every IP address.", "hi": "SSH या RDP को सभी IP addresses के लिए खोलना।"},
+    {"en": "Running stateful application data only on one instance disk.", "hi": "Stateful application data केवल एक instance disk पर रखना।"},
+    {"en": "Forgetting to stop or terminate unused instances.", "hi": "Unused instances को stop या terminate करना भूलना।"}
+  ],
+  "interview": [
+    {"q": {"en": "What is an Amazon Machine Image?", "hi": "Amazon Machine Image क्या है?"}, "a": {"en": "An AMI is a template that contains the software and configuration used to launch an EC2 instance.", "hi": "AMI एक template है जिसमें EC2 instance launch करने के लिए software और configuration होता है।"}},
+    {"q": {"en": "What is the purpose of a security group?", "hi": "Security group का उद्देश्य क्या है?"}, "a": {"en": "A security group is a stateful virtual firewall controlling inbound and outbound traffic for associated resources.", "hi": "Security group एक stateful virtual firewall है जो जुड़े resources का inbound और outbound traffic नियंत्रित करता है।"}},
+    {"q": {"en": "How can EC2 improve availability?", "hi": "EC2 availability कैसे सुधार सकता है?"}, "a": {"en": "Deploy across multiple Availability Zones and use load balancing and Auto Scaling.", "hi": "Multiple Availability Zones में deploy करें और load balancing तथा Auto Scaling उपयोग करें।"}}
+  ],
+  "quiz": [
+    {"question": {"en": "What is an AMI?", "hi": "AMI क्या है?"}, "options": [{"en": "A virtual firewall", "hi": "एक virtual firewall"}, {"en": "An instance launch template", "hi": "एक instance launch template"}, {"en": "A billing report", "hi": "एक billing report"}], "answerIndex": 1, "explanation": {"en": "An AMI provides the operating system and software configuration for an instance.", "hi": "AMI instance के लिए operating system और software configuration देता है।"}},
+    {"question": {"en": "Where should SSH access usually be restricted?", "hi": "SSH access आमतौर पर कहाँ सीमित होना चाहिए?"}, "options": [{"en": "To approved source addresses", "hi": "Approved source addresses तक"}, {"en": "To every IPv4 address", "hi": "हर IPv4 address तक"}, {"en": "To all AWS regions", "hi": "सभी AWS regions तक"}], "answerIndex": 0, "explanation": {"en": "Allow SSH only from known administrative networks or use a secure management service.", "hi": "SSH को केवल ज्ञात administrative networks या secure management service तक सीमित करें।"}}
+  ],
+  "lab": {
+    "goal": {"en": "Launch and securely access a temporary EC2 instance.", "hi": "एक temporary EC2 instance launch और securely access करें।"},
+    "steps": [
+      {"en": "Check AWS pricing and quotas before launch. This lab may incur AWS charges even if an instance is started briefly.", "hi": "Launch से पहले AWS pricing और quotas जांचें। instance थोड़े समय के लिए भी शुरू हो तो lab से AWS charges लग सकते हैं।"},
+      {"en": "Choose a current Amazon Linux AMI and a small eligible instance type.", "hi": "एक current Amazon Linux AMI और छोटा eligible instance type चुनें।"},
+      {"en": "Create a security group allowing SSH only from your current IP.", "hi": "एक security group बनाएं जो SSH को केवल आपके current IP से अनुमति दे।"},
+      {"en": "Launch the instance in a public subnet only if direct SSH access is required.", "hi": "यदि direct SSH आवश्यक हो तो instance को public subnet में launch करें।"}
+    ],
+    "cleanup": [
+      {"en": "Terminate the EC2 instance.", "hi": "EC2 instance terminate करें।"},
+      {"en": "Delete the test security group and key pair if they are no longer needed.", "hi": "यदि test security group और key pair अब आवश्यक नहीं हैं तो उन्हें हटाएं।"}
+    ]
+  }
+}

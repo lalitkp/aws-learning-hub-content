@@ -1,0 +1,8 @@
+[
+  {"id": "iam", "phase": {"en": "Foundations", "hi": "बुनियादी अवधारणाएं"}, "title": {"en": "Security and access", "hi": "Security और access"}, "summary": {"en": "Learn identity, permissions, roles, and least privilege.", "hi": "Identity, permissions, roles और least privilege सीखें।"}},
+  {"id": "vpc", "phase": {"en": "Foundations", "hi": "बुनियादी अवधारणाएं"}, "title": {"en": "Cloud networking", "hi": "Cloud networking"}, "summary": {"en": "Understand networks, subnets, routes, gateways, and security controls.", "hi": "Networks, subnets, routes, gateways और security controls समझें।"}},
+  {"id": "ec2", "phase": {"en": "Compute", "hi": "कंप्यूट"}, "title": {"en": "Virtual servers", "hi": "Virtual servers"}, "summary": {"en": "Launch servers and combine EC2 with networking and IAM.", "hi": "Servers launch करें और EC2 को networking तथा IAM के साथ जोड़ें।"}},
+  {"id": "s3", "phase": {"en": "Storage", "hi": "स्टोरेज"}, "title": {"en": "Object storage", "hi": "Object storage"}, "summary": {"en": "Store and protect objects with buckets, policies, and lifecycle controls.", "hi": "Buckets, policies और lifecycle controls से objects संग्रहीत और सुरक्षित करें।"}},
+  {"id": "rds", "phase": {"en": "Data", "hi": "डेटा"}, "title": {"en": "Managed databases", "hi": "Managed databases"}, "summary": {"en": "Deploy relational databases with backups and availability controls.", "hi": "Backups और availability controls के साथ relational databases deploy करें।"}},
+  {"id": "lambda", "phase": {"en": "Serverless", "hi": "Serverless"}, "title": {"en": "Event-driven functions", "hi": "Event-driven functions"}, "summary": {"en": "Build scalable functions triggered by AWS services.", "hi": "AWS services से trigger होने वाले scalable functions बनाएं।"}}
+]
